@@ -7,7 +7,7 @@ interface Props {}
 
 const OpenSource: React.FC<Props> = () => {
   return (
-    <main>
+    <main className="w-full">
       <OpenSourceIntro />
       <OpenSourceWork />
       <Footer />

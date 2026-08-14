@@ -1,4 +1,4 @@
-import { Briefcase, Code, Mail } from 'lucide-react';
+import { Briefcase, Code, FolderKanban, User } from 'lucide-react';
 import {
   TbBrandAws,
   TbBrandDocker,
@@ -98,10 +98,10 @@ export const workItemsData = [
     span: 'col-span-1 lg:col-span-6',
     company: 'Databricks',
     linkTo: 'https://databricks.com/',
-    skills: ['React', 'Golang', 'TypeScript', 'Apache Spark', 'Data Engineering'],
+    skills: ['React', 'Golang', 'TypeScript', 'PostgreSQL', 'Growth Engineering'],
     description:
-      'Working at the Lakebase team at Databricks, building next-generation data lakehouse solutions and platforms for unified analytics and AI.',
-    image: '/mockups/neon.png', // You may want to add a databricks mockup image later
+      'Working on the Neon product and Lakebase inside Databricks, across growth experiences, product systems, and database infrastructure.',
+    image: '/databricks-mark.png',
     currentJob: true,
     tagClassName: 'bg-red-100',
   },
@@ -113,7 +113,7 @@ export const workItemsData = [
     linkTo: 'https://neon.tech/',
     skills: ['React', 'Golang', 'TypeScript', 'PostgreSQL'],
     description:
-      'Built the fully managed serverless Postgres platform with separated storage and compute for autoscaling, branching, and bottomless storage. Acquired by Databricks for $1 billion.',
+      'Helped build the product experience for serverless Postgres—making branching, autoscaling, and separated storage and compute feel approachable to developers.',
     image: '/mockups/neon.png',
     currentJob: false,
     tagClassName: 'bg-green-100',
@@ -135,7 +135,7 @@ export const workItemsData = [
       'PostgreSQL',
     ],
     description:
-      'CyberRwanda is a fun, interactive digital platform that equips Rwandan youth aged 12-19 years with sexual and reproductive health knowledge, job skills, and streamlined access to quality products and services',
+      'Built web and mobile experiences that give young people in Rwanda trusted health education, practical skills, and access to essential products and services.',
     image: '/mockups/cyberrwanda.png',
   },
   {
@@ -146,7 +146,7 @@ export const workItemsData = [
     linkTo: 'https://thena.ai/',
     skills: ['React', 'NextJS', 'TypeScript', 'NodeJS', 'MongoDB'],
     description:
-      'Thena is a Slack-based customer engagement platform that organizes shared channels, tags requests, integrates with tools, and analyzes customer behavior.',
+      'Engineered a customer operations platform that turns high-volume Slack conversations into organized, trackable, and measurable support workflows.',
     image: '/mockups/thena.png',
   },
   {
@@ -157,7 +157,7 @@ export const workItemsData = [
     linkTo: 'https://taloflow.ai/',
     skills: ['React', 'NextJS', 'MongoDB', 'GraphQL'],
     description:
-      'Taloflow is a technology selection platform that generates detailed requirements and evaluates vendor capabilities in minutes.',
+      'Built a technology-evaluation workflow that transforms complex requirements into structured vendor comparisons in minutes.',
     image: '/mockups/taloflow.png',
   },
   {
@@ -168,7 +168,7 @@ export const workItemsData = [
     linkTo: 'https://fluxforms.xyz/',
     skills: ['React', 'Node', 'TypeScript', 'PostgreSQL', 'NextJS'],
     description:
-      'Mo-code form builder enables effortless data collection and provides powerful insights through dashboards and charts, simplifying the start and ongoing analysis for users.',
+      'Created a no-code form and analytics product that helps teams collect structured data and understand results without a custom reporting stack.',
     image: '/mockups/fluxforms.png',
   },
   {
@@ -188,7 +188,7 @@ export const workItemsData = [
       'PostgreSQL',
     ],
     description:
-      'Archimydes is a software consulting firm offering scalable solutions and services like software development, system integration, and IT consulting to help businesses achieve their goals.',
+      'Delivered scalable web and mobile products for an engineering consultancy working across software development, integrations, and digital transformation.',
     image: '/mockups/archimydes.png',
   },
   {
@@ -200,26 +200,31 @@ export const workItemsData = [
       'https://play.google.com/store/apps/details?id=com.conwaste.app&hl=en&gl=US',
     skills: ['React', 'NextJS', 'TypeScript', 'NodeJS', 'MongoDB'],
     description:
-      'The Municipal Waste Management app simplifies waste handling in Puerto Rico, offering schedules, guides, and a reporting feature to enhance environmental efforts.',
+      'Built a municipal waste app for Puerto Rico with collection schedules, disposal guidance, and issue reporting in one accessible mobile experience.',
     image: '/mockups/conwaste.png',
   },
 ];
 
 export const headerItemData = [
   {
-    title: 'Work',
-    link: '/#work',
-    icon: <Briefcase className="w-4 h-4 text-purple-900" />,
+    title: 'About',
+    link: '/#about',
+    icon: <User className="w-4 h-4" />,
   },
   {
-    title: 'Contact',
-    link: '/#contact',
-    icon: <Mail className="w-4 h-4 text-purple-900" />,
+    title: 'Experience',
+    link: '/#experience',
+    icon: <Briefcase className="w-4 h-4" />,
+  },
+  {
+    title: 'Systems',
+    link: '/#systems',
+    icon: <FolderKanban className="w-4 h-4" />,
   },
   {
     title: 'Open Source',
     link: '/open-source',
-    icon: <Code className="w-4 h-4 text-purple-900" />,
+    icon: <Code className="w-4 h-4" />,
   },
 ];
 

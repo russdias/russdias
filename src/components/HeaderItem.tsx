@@ -1,29 +1,7 @@
-'use client';
-
+import Link from 'next/link';
 import React from 'react';
-import { useRouter } from 'next/navigation';
 
-interface Props {
-  title: string;
-  link: string;
-  icon: React.ReactNode;
+interface Props { title: string; link: string; icon: React.ReactNode; active?: boolean; }
+export default function HeaderItem({ title, link, icon, active = false }: Props) {
+  return <Link href={link} aria-current={active ? 'page' : undefined} className={`rounded-[10px] px-2.5 py-2 text-xs font-medium transition sm:px-3 ${active ? 'bg-white/[.08] text-white' : 'text-white/50 hover:bg-white/[.05] hover:text-white'}`}><span className="sm:hidden">{icon}</span><span className="hidden sm:inline">{title}</span><span className="sr-only sm:hidden">{title}</span></Link>;
 }
-
-const HeaderItem: React.FC<Props> = ({ title, link, icon }: Props) => {
-  const router = useRouter();
-  const handleClick = () => {
-    router.push(`${link}`);
-  };
-
-  return (
-    <div
-      onClick={handleClick}
-      className="flex justify-center items-center space-x-2 hover:bg-purple-200 rounded-full px-4 py-2 transition-all duration-500 cursor-pointer"
-    >
-      {icon}
-      <b className="text-sm text-purple-900">{title}</b>
-    </div>
-  );
-};
-
-export default HeaderItem;

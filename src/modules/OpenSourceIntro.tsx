@@ -1,24 +1,13 @@
-'use client';
-import React from 'react';
-import { TypeAnimation } from 'react-type-animation';
-import { skillsData } from '@/lib/constants';
-import SkillItem from '@/components/SkillItem';
+import { Github } from 'lucide-react';
+import Link from 'next/link';
 
-interface Props {}
-
-const OpenSourceIntro: React.FC<Props> = () => {
+export default function OpenSourceIntro() {
   return (
-    <div className="p-10 lg:p-0 flex flex-col justify-center items-center text-center pt-32 pb-20 lg:mt-52 lg:mb-40">
-      <h1 className="text-8xl text-purple-900 mb-6 font-extrabold lg:h-[100px]">
-        <TypeAnimation
-          sequence={['Open Source\n Contributions']}
-          wrapper="span"
-          cursor={true}
-          style={{ whiteSpace: 'pre-line', display: 'block' }}
-        />
-      </h1>
-    </div>
+    <section className="site-width pb-20 pt-28 sm:pb-28 sm:pt-32">
+      <div className="hero-grid relative overflow-hidden rounded-[1.5rem] bg-[#120c0e] p-7 text-white sm:p-12 lg:p-16">
+        <div className="absolute -right-24 -top-28 h-80 w-80 rounded-full bg-[#d8473d]/40 blur-3xl"/>
+        <div className="relative"><span className="grid h-11 w-11 place-items-center rounded-[11px] bg-white"><Github className="h-5 w-5 text-[#111214]"/></span><h1 className="mt-10 max-w-4xl text-5xl font-semibold leading-[1] tracking-[-.05em] sm:text-7xl">Open-source projects and small experiments.</h1><p className="mt-7 max-w-2xl text-[1.075rem] leading-8 text-white/60">A collection of utilities, learning projects, and tools I&apos;ve published over the years. Most are intentionally small and focused on one idea.</p><Link href="https://github.com/russelldias98" target="_blank" className="mt-8 inline-block text-sm font-semibold text-[#ffaaa2] hover:text-white">View GitHub profile ↗</Link></div>
+      </div>
+    </section>
   );
-};
-
-export default OpenSourceIntro;
+}

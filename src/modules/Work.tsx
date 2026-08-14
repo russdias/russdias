@@ -1,37 +1,59 @@
-import React from 'react';
 import WorkItem from '@/components/WorkItem';
-import { workItemsData } from '@/lib/constants';
+import TechnicalCaseStudy from '@/components/TechnicalCaseStudy';
+import Image from 'next/image';
 
-interface Props {}
+const systems = [
+  {
+    company: 'Neon',
+    title: 'Event-driven notification platform',
+    context: 'Shared infrastructure that turns product and operational events into useful, timely customer communication.',
+    contribution: 'Designed and operated the event model, delivery path, deduplication, campaign workflow, monitoring, and reliability improvements.',
+    considerations: ['At-least-once delivery', 'Idempotent processing', 'Observability across stages'],
+    stack: ['Go', 'Redis', 'PostgreSQL', 'Databricks'],
+    diagram: 'events' as const,
+  },
+  {
+    company: 'Neon',
+    title: 'Usage and spending controls',
+    context: 'Customer-facing controls for configuring monthly spending limits and receiving proactive usage warnings.',
+    contribution: 'Helped shape the release boundary and built the backend model, public APIs, notification worker, frontend integration, and launch measurement.',
+    considerations: ['Billing correctness', 'Clear threshold semantics', 'Consistent state across surfaces'],
+    stack: ['React', 'TypeScript', 'Go', 'Billing systems'],
+    diagram: 'limits' as const,
+  },
+  {
+    company: 'Neon',
+    title: 'Project-scoped access control',
+    context: 'A permissions model for teams that need different levels of access across projects and environments.',
+    contribution: 'Worked from customer and product requirements through the role model, administrative interfaces, migration tooling, and staged rollout.',
+    considerations: ['Closed-by-default authorization', 'Existing-access preservation', 'Rollout and rollback controls'],
+    stack: ['React', 'TypeScript', 'Go', 'PostgreSQL'],
+    diagram: 'permissions' as const,
+  },
+  {
+    company: 'Neon',
+    title: 'External resource provisioning',
+    context: 'A partner-facing flow for creating, upgrading, and recovering managed database resources through an external platform.',
+    contribution: 'Owned the paid-path design and core implementation across identity, billing, APIs, resource ownership, and recovery behavior.',
+    considerations: ['Retry safety and idempotency', 'Ownership verification', 'Reusable partner boundaries'],
+    stack: ['TypeScript', 'Node.js', 'REST APIs', 'PostgreSQL'],
+    diagram: 'provisioning' as const,
+  },
+];
 
-const Work: React.FC<Props> = () => {
+export default function Work() {
   return (
-    <div
-      className="flex flex-col justify-center items-center text-center w-full scroll-mt-40"
-      id="work"
-    >
-      <h2 className="text-6xl text-purple-900 mb-16 font-bold">
-        <span>My Work</span>
-      </h2>
-      <div className="mx-auto p-10 lg:p-0 lg:max-w-6xl w-full grid grid-cols-1 lg:grid-cols-6 gap-8">
-        {workItemsData.map((el, idx) => (
-          <WorkItem
-            skills={el.skills}
-            key={idx}
-            company={el.company}
-            span={el.span}
-            gradientStyle={el.gradient}
-            textStyle={el.text}
-            description={el.description}
-            linkTo={el.linkTo}
-            image={el.image}
-            currentJob={el.currentJob}
-            tagClassName={el.tagClassName}
-          />
-        ))}
+    <section className="site-width section-grid" id="systems">
+      <div><p className="section-label">Selected systems</p></div>
+      <div>
+        <h2 className="max-w-3xl text-[2.15rem] font-semibold leading-tight tracking-[-.04em] sm:text-5xl">Growth systems and product infrastructure</h2>
+        <div className="mt-5 flex max-w-3xl flex-col gap-5 sm:flex-row sm:items-end sm:justify-between"><p className="max-w-2xl leading-7 text-[#9aa3af]">Representative work at the intersection of lifecycle growth, monetization, product experience, and platform engineering. Details are intentionally summarized to respect confidentiality.</p><span className="inline-flex shrink-0 items-center gap-2 rounded-full border border-white/[.08] bg-white/[.025] px-3 py-1.5 mono text-[8px] uppercase tracking-[.1em] text-[#74808e]"><Image src="/neon-mark.svg" alt="" width={12} height={12} className="h-3 w-3"/>Neon · 04 systems</span></div>
+        <div className="mt-12 space-y-8">
+          <WorkItem {...systems[0]} idx={0}/>
+          <TechnicalCaseStudy />
+          {systems.slice(1).map((system, idx) => <WorkItem key={system.title} {...system} idx={idx + 1}/>) }
+        </div>
       </div>
-    </div>
+    </section>
   );
-};
-
-export default Work;
+}
