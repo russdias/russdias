@@ -1,29 +1,30 @@
-'use client';
-import React from 'react';
-import { TypeAnimation } from 'react-type-animation';
-import { skillsData } from '@/lib/constants';
-import SkillItem from '@/components/SkillItem';
+import { ArrowDown, ArrowUpRight, MapPin } from 'lucide-react';
+import Image from 'next/image';
+import Link from 'next/link';
 
-interface Props {}
-
-const Intro: React.FC<Props> = () => {
+export default function Intro() {
   return (
-    <div className="p-10 lg:p-0 flex flex-col justify-center items-center text-center pt-32 pb-20 lg:mt-60 lg:mb-40">
-      <h1 className="text-8xl text-purple-900 mb-6 font-extrabold lg:h-[200px] w-full">
-        <TypeAnimation
-          sequence={["Hi, I'm Russ. \n A Full Stack Engineer"]}
-          wrapper="span"
-          cursor={true}
-          style={{ whiteSpace: 'pre-line', display: 'block' }}
-        />
-      </h1>
-      <div className="flex justify-center items-center space-x-4 lg:w-2/3 flex-wrap">
-        {skillsData.map((skill, idx) => (
-          <SkillItem idx={idx} skill={skill} key={skill.title} />
-        ))}
+    <section className="site-width pb-24 pt-28 sm:pb-32 sm:pt-32" id="about">
+      <div className="hero-grid relative overflow-hidden rounded-[1.5rem] bg-[#120c0e] p-6 text-white sm:p-10 lg:p-14">
+        <div className="pointer-events-none absolute -right-32 -top-40 h-[34rem] w-[34rem] rounded-full bg-[#d8473d]/35 blur-[120px]"/>
+        <div className="pointer-events-none absolute bottom-0 left-[35%] h-56 w-56 rounded-full bg-[#ff9c92]/10 blur-[90px]"/>
+        <div className="relative grid gap-14 lg:grid-cols-[1fr_310px] lg:gap-20">
+          <div>
+            <div className="mb-8 inline-flex items-center gap-2 border-l-2 border-[#ffaaa2] pl-3 mono text-[10px] font-medium uppercase tracking-[.1em] text-white/55">Software engineer · Amsterdam</div>
+            <h1 className="text-balance max-w-4xl text-5xl font-semibold leading-[.98] tracking-[-.052em] sm:text-7xl lg:text-[5.25rem]">Engineering the systems behind <span className="text-[#ffaaa2]">product growth.</span></h1>
+            <p className="mt-8 max-w-2xl text-[1.075rem] leading-8 text-white/70">I build growth systems and product experiences backed by durable infrastructure—from onboarding and lifecycle communication to monetization, APIs, and data systems.</p>
+            <p className="mt-4 max-w-2xl leading-7 text-white/45">I work on the Neon product and Lakebase within Databricks, following Neon&apos;s acquisition.</p>
+            <div className="mt-9 flex flex-wrap gap-3"><Link href="#systems" className="inline-flex items-center gap-3 rounded-[11px] bg-white px-5 py-3 text-sm font-semibold text-[#111214] transition hover:-translate-y-0.5 hover:bg-[#ffaaa2]">Explore systems <ArrowDown className="h-4 w-4"/></Link><Link href="/open-source" className="inline-flex items-center gap-3 rounded-[11px] border border-white/15 bg-white/[.04] px-5 py-3 text-sm font-medium text-white transition hover:-translate-y-0.5 hover:bg-white/10">Open source <ArrowUpRight className="h-4 w-4"/></Link></div>
+          </div>
+          <aside className="h-fit self-end border-t border-white/15 pt-6 lg:border-l lg:border-t-0 lg:pl-7 lg:pt-0">
+            <div className="flex items-center justify-between border-b border-white/10 pb-4">
+              <div className="flex items-center gap-2 text-xs font-semibold text-white/80"><MapPin className="h-3.5 w-3.5 text-[#ffaaa2]"/> Amsterdam, Netherlands</div>
+              <div className="flex items-center gap-3" aria-label="Databricks and Neon"><Image src="/databricks-mark.png" alt="Databricks" width={24} height={24} className="h-6 w-6"/><span className="h-4 w-px bg-white/10"/><Image src="/neon-mark.svg" alt="Neon" width={22} height={22} className="h-[22px] w-[22px]"/></div>
+            </div>
+            <dl className="mt-5 space-y-5 text-sm"><div><dt className="mono text-[10px] uppercase tracking-[.08em] text-white/35">Current</dt><dd className="mt-1.5 font-medium">Databricks · Neon &amp; Lakebase</dd></div><div><dt className="mono text-[10px] uppercase tracking-[.08em] text-white/35">Focus</dt><dd className="mt-1.5 leading-6 text-white/60">Growth engineering, product systems, developer experience</dd></div><div><dt className="mono text-[10px] uppercase tracking-[.08em] text-white/35">Core stack</dt><dd className="mt-1.5 leading-6 text-white/60">TypeScript, React, Go, Node.js, PostgreSQL</dd></div></dl>
+          </aside>
+        </div>
       </div>
-    </div>
+    </section>
   );
-};
-
-export default Intro;
+}

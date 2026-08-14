@@ -1,34 +1,56 @@
-import type { Metadata } from 'next';
-import { Mulish } from 'next/font/google';
-import './global.css';
-import clsx from 'clsx';
 import GoogleAnalytics from '@/components/GoogleAnalytics';
+import CursorPattern from '@/components/CursorPattern';
 import Header from '@/modules/Header';
+import clsx from 'clsx';
+import type { Metadata } from 'next';
+import { IBM_Plex_Mono, Manrope } from 'next/font/google';
 import { ReactNode } from 'react';
+import './global.css';
 
-const mulish = Mulish({
+const manrope = Manrope({
   subsets: ['latin'],
-  weight: ['200', '300', '400', '500', '600', '700', '800', '900', '1000'],
+  weight: ['400', '500', '600', '700'],
+  display: 'swap',
+  variable: '--font-manrope',
+});
+
+const plexMono = IBM_Plex_Mono({
+  subsets: ['latin'],
+  weight: ['400', '500', '600'],
+  display: 'swap',
+  variable: '--font-plex-mono',
 });
 
 export const metadata: Metadata = {
-  title: 'Russell Dias',
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL ||
+      (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : 'http://localhost:3000'),
+  ),
+  title: 'Russell Dias — Software Engineer',
   description:
-    'An experienced and passionate frontend engineer with a track record of consistently delivering high impact solutions that drive business growth and improve user experience at fast-paced startups.',
+    'Growth-focused software engineer working across product, platform systems, database infrastructure, and developer experience.',
+  openGraph: {
+    title: 'Russell Dias — Software Engineer',
+    description: 'Growth-focused software engineer working across product and infrastructure.',
+    type: 'website',
+    images: [{ url: '/og.png', width: 1200, height: 630, alt: 'Russell Dias, Product Engineer' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Russell Dias — Software Engineer',
+    description: 'Growth-focused software engineer working across product and infrastructure.',
+    images: ['/og.png'],
+  },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
-      <body
-        className={clsx(
-          mulish.className,
-          'flex justify-center flex-col items-center bg-gradient-to-r from-purple-100 to-blue-200 mb-10',
-        )}
-      >
+      <body className={clsx(manrope.variable, plexMono.variable, 'relative isolate min-h-screen')}>
+        <CursorPattern />
         <Header />
         <GoogleAnalytics />
-        {children}
+        <div className="relative z-10">{children}</div>
       </body>
     </html>
   );

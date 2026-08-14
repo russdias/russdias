@@ -1,48 +1,13 @@
-'use client';
-
-import React from 'react';
-import { TypeAnimation } from 'react-type-animation';
+import { ArrowUpRight } from 'lucide-react';
 import Link from 'next/link';
 
-interface Props {}
-
-const Work: React.FC<Props> = () => {
+export default function Contact() {
   return (
-    <div className="my-10 lg:my-40 flex justify-center items-center flex-col p-10 lg:p-0">
-      <h2 className="text-6xl text-purple-900 mb-16 font-bold">
-        <span>Contact Me</span>
-      </h2>
-      <div
-        className="mx-auto lg:max-w-6xl w-full grid grid-cols-1 lg:grid-cols-6 gap-8"
-        id="contact"
-      >
-        <div className="group hover:-translate-y-4 transition-transform w-full duration-700 flex justify-center items-center text-center col-span-1 lg:col-span-2 bg-white min-h-60 rounded-3xl bg-gradient-to-b from-purple-300 to-purple-400">
-          <h2 className="text-4xl group-hover:scale-125 text-purple-900 font-bold transition-all duration-700">
-            <span>
-              Want to <br />
-              collaborate?
-            </span>
-          </h2>
-        </div>
-        <Link
-          href="mailto:russ.dias@icloud.com"
-          target="_blank"
-          className="group hover:-translate-y-4 transition-transform cursor-pointer duration-700 col-span-1 lg:col-span-4 flex flex-col rounded-3xl p-10 w-full bg-gradient-to-r justify-center from-red-50 to-red-300 min-h-60"
-        >
-          <p className="group-hover:scale-105 text-2xl leading-relaxed text-red-900 transition-all duration-700">
-            <TypeAnimation
-              sequence={[
-                "Reach out to me at \n russ.dias@icloud.com and let's talk!",
-              ]}
-              wrapper="span"
-              cursor={true}
-              style={{ whiteSpace: 'pre-line', display: 'block' }}
-            />
-          </p>
-        </Link>
+    <section className="site-width py-24 sm:py-28" id="contact">
+      <div className="relative overflow-hidden rounded-[1.5rem] border hairline bg-[#151012] p-7 text-white sm:p-12 lg:p-16">
+        <div className="absolute -right-24 -top-28 h-80 w-80 rounded-full bg-[#d8473d]/40 blur-3xl"/>
+        <div className="relative grid gap-8 md:grid-cols-[160px_1fr] md:gap-16"><p className="mono text-[10px] font-medium uppercase tracking-[.1em] text-[#ffaaa2]">Contact / 05</p><div><h2 className="max-w-3xl text-4xl font-semibold leading-[1.04] tracking-[-.045em] sm:text-6xl">Let&apos;s build something that earns its complexity.</h2><p className="mt-6 max-w-xl text-[1.025rem] leading-7 text-white/60">I&apos;m always happy to talk about growth engineering, product infrastructure, and difficult systems problems.</p><Link href="mailto:russ.dias@icloud.com" className="mt-9 inline-flex items-center gap-3 rounded-[11px] bg-white px-5 py-3.5 text-sm font-semibold text-[#111214] transition hover:-translate-y-0.5 hover:bg-[#ffaaa2]">russ.dias@icloud.com <ArrowUpRight className="h-4 w-4"/></Link></div></div>
       </div>
-    </div>
+    </section>
   );
-};
-
-export default Work;
+}

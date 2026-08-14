@@ -50,6 +50,11 @@ module.exports = {
           DEFAULT: 'hsl(var(--card))',
           foreground: 'hsl(var(--card-foreground))',
         },
+        neon: {
+          green: 'hsl(var(--neon-green))',
+          blue: 'hsl(var(--neon-blue))',
+          purple: 'hsl(var(--neon-purple))',
+        },
       },
       borderRadius: {
         lg: 'var(--radius)',

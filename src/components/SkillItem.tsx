@@ -1,30 +1,5 @@
 import React from 'react';
-import Image from 'next/image';
-import clsx from 'clsx';
-import Link from 'next/link';
-import { skillColors } from '@/lib/constants';
-
-interface Props {
-  skill: {
-    title: string;
-    icon: React.ReactNode;
-  };
-  idx: number;
+interface Props { skill: { title: string; icon: React.ReactNode }; idx: number; }
+export default function SkillItem({ skill: { icon, title } }: Props) {
+  return <div className="flex items-center gap-1.5 border ink-line bg-[#f8f5ed] px-3 py-2 text-[11px] font-extrabold uppercase tracking-[.04em] transition hover:border-[#1647ff] hover:text-[#1647ff]"><span className="[&>svg]:mr-0">{icon}</span>{title}</div>;
 }
-
-const SkillItem: React.FC<Props> = ({ skill: { icon, title }, idx }) => {
-  return (
-    <div
-      key={title}
-      className={clsx(
-        'flex items-center justify-center rounded-lg px-3 py-1 mb-3 hover:-translate-y-1 transition-transform duration-700',
-        skillColors[idx].bgColor,
-      )}
-    >
-      <span className={skillColors[idx].textColor}>{icon}</span>
-      <p className={clsx('text-sm', skillColors[idx].textColor)}>{title}</p>
-    </div>
-  );
-};
-
-export default SkillItem;

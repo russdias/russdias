@@ -1,60 +1,7 @@
-import React from 'react';
-import Image from 'next/image';
-import clsx from 'clsx';
+import { ArrowUpRight, Github } from 'lucide-react';
 import Link from 'next/link';
-import { TbBrandGithub } from 'react-icons/tb';
 
-interface Props {
-  className?: string;
-  span: string;
-  gradientStyle: string;
-  textStyle: string;
-  title: string;
-  skills: string[];
-  description: string;
-  linkTo: string;
+interface Props { className?: string; span: string; gradientStyle: string; textStyle: string; title: string; skills: string[]; description: string; linkTo: string; idx?: number; }
+export default function OpenSourceWorkItem({ title, skills, linkTo, description, idx = 0 }: Props) {
+  return <Link href={linkTo} target="_blank" rel="noreferrer" className="group flex min-h-[290px] flex-col rounded-[1rem] border hairline bg-[#151012] p-7 transition hover:border-[#69413f] hover:bg-[#1b1215] hover:shadow-[0_24px_65px_rgba(0,0,0,.28)]"><div className="flex items-center justify-between"><span className="grid h-10 w-10 place-items-center rounded-[10px] bg-[#2b1719]"><Github className="h-4 w-4 text-[#ff9187]"/></span><span className="mono text-[9px] text-[#697586]">/ {String(idx + 1).padStart(2, '0')}</span></div><h2 className="mt-9 text-xl font-semibold tracking-[-.035em] transition group-hover:text-[#ffaaa2]">{title}</h2><p className="mt-3 flex-1 text-sm leading-6 text-[#929daa]">{description}</p><div className="mt-6 flex items-end justify-between border-t hairline pt-4"><div className="flex flex-wrap gap-x-3 gap-y-1">{skills.slice(0,3).map(skill => <span key={skill} className="mono text-[8px] text-[#747f8e]">{skill}</span>)}</div><ArrowUpRight className="h-4 w-4 text-[#747f8e] transition group-hover:rotate-45 group-hover:text-[#ffaaa2]"/></div></Link>;
 }
-
-const OpenSourceWorkItem: React.FC<Props> = ({
-  className,
-  title,
-  span,
-  textStyle,
-  gradientStyle,
-  skills,
-  linkTo,
-  description,
-}) => {
-  return (
-    <Link
-      referrerPolicy="no-referrer"
-      href={linkTo}
-      target="_blank"
-      className={clsx(
-        'hover:shadow-xl transition-transform flex flex-col justify-between duration-500 cursor-pointer group hover:-translate-y-4 overflow-hidden rounded-3xl w-full text-left',
-        gradientStyle,
-        textStyle,
-        span,
-        className,
-      )}
-    >
-      <div className="p-10 transition-transform duration-300">
-        <div className="flex space-x-2">
-          <TbBrandGithub className={clsx('w-8 h-8', textStyle)} />
-          <h4 className="font-extrabold uppercase mb-2">{title}</h4>
-        </div>
-        <p className="font-medium text-lg">{description}</p>
-        <div className="flex flex-wrap mt-6 w-3/4">
-          {skills.map((skill, index) => (
-            <span key={skill} className="text-xs font-bold uppercase mr-2 mb-2">
-              <span className="mr-2">{skill}</span>
-              {index !== skills.length - 1 && <span>•</span>}
-            </span>
-          ))}
-        </div>
-      </div>
-    </Link>
-  );
-};
-
-export default OpenSourceWorkItem;
