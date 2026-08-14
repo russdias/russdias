@@ -15,8 +15,8 @@
   --muted: #9aa3af;
   --line: #302225;
   --soft: #1b1316;
-  --accent: #ff7467;
-  --signal: #ffaaa2;
+  --accent: #37c38f;
+  --signal: #a7f3d0;
   --background: 350 22% 4%;
   --foreground: 210 20% 96%;
   --border: 350 17% 16%;
@@ -56,7 +56,7 @@
   .hairline { border-color: var(--line); }
   .text-balance { text-wrap: balance; }
   .section-grid { @apply grid gap-10 border-t hairline py-24 md:grid-cols-[160px_1fr] md:gap-16 lg:py-32; }
-  .section-label { @apply mono text-[10px] font-medium uppercase tracking-[.12em] text-[#ff9187]; }
+  .section-label { @apply mono text-[10px] font-medium uppercase tracking-[.12em] text-[#65dda9]; }
   .soft-shadow { box-shadow: 0 24px 80px rgba(17, 18, 20, .1); }
   .hero-grid {
     background-image: linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
@@ -64,10 +64,10 @@
     animation: grid-drift 18s linear infinite;
   }
   .technical-grid {
-    background-image: linear-gradient(rgba(255,116,103,.08) 1px, transparent 1px), linear-gradient(90deg, rgba(255,116,103,.08) 1px, transparent 1px);
+    background-image: linear-gradient(rgba(55,195,143,.08) 1px, transparent 1px), linear-gradient(90deg, rgba(55,195,143,.08) 1px, transparent 1px);
     background-size: 32px 32px;
   }
-  .system-card { --system-accent: #ff7b70; --system-rgb: 255, 123, 112; }
+  .system-card { --system-accent: #37c38f; --system-rgb: 55, 195, 143; }
   .system-accent { color: var(--system-accent); }
   .system-accent-bg { background-color: var(--system-accent); }
   .system-accent-border { border-color: rgba(var(--system-rgb), .28); }
@@ -80,9 +80,9 @@
     pointer-events: none;
     opacity: var(--cursor-pattern-opacity);
     background-image:
-      radial-gradient(circle, rgba(255, 130, 118, .42) 1px, transparent 1.4px),
-      linear-gradient(rgba(255, 116, 103, .08) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255, 116, 103, .08) 1px, transparent 1px);
+      radial-gradient(circle, rgba(55, 195, 143, .42) 1px, transparent 1.4px),
+      linear-gradient(rgba(55, 195, 143, .08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(55, 195, 143, .08) 1px, transparent 1px);
     background-size: 22px 22px, 88px 88px, 88px 88px;
     background-position: -1px -1px;
     -webkit-mask-image: radial-gradient(230px circle at var(--cursor-x) var(--cursor-y), #000 0%, rgba(0,0,0,.9) 32%, rgba(0,0,0,.4) 58%, transparent 78%);
@@ -127,7 +127,7 @@
   .motion-ready .reveal-section { opacity: 0; transform: translateY(16px); filter: blur(2px); transition: opacity .65s cubic-bezier(.22,1,.36,1), transform .65s cubic-bezier(.22,1,.36,1), filter .65s cubic-bezier(.22,1,.36,1); }
   .motion-ready .reveal-section.is-visible { opacity: 1; transform: translateY(0); filter: blur(0); }
   .case-boundary { animation: case-boundary-enter .7s cubic-bezier(.22,1,.36,1) both; }
-  .case-rail::after { content: ''; position: absolute; inset: 0; background: linear-gradient(var(--accent), #ffaaa2); transform: scaleY(0); transform-origin: top; animation: case-rail-fill 4.8s cubic-bezier(.22,1,.36,1) infinite; }
+  .case-rail::after { content: ''; position: absolute; inset: 0; background: linear-gradient(var(--accent), #a7f3d0); transform: scaleY(0); transform-origin: top; animation: case-rail-fill 4.8s cubic-bezier(.22,1,.36,1) infinite; }
 
   @keyframes move-dot {
     0% { left: 0; opacity: 0; }

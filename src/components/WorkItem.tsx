@@ -16,10 +16,10 @@ interface Props {
 }
 
 const tones = [
-  { accent: '#ff7b70', rgb: '255, 123, 112' },
-  { accent: '#ff9b82', rgb: '255, 155, 130' },
-  { accent: '#ff6f91', rgb: '255, 111, 145' },
-  { accent: '#ff8e68', rgb: '255, 142, 104' },
+  { accent: '#37c38f', rgb: '55, 195, 143' },
+  { accent: '#55d6a5', rgb: '85, 214, 165' },
+  { accent: '#2fb887', rgb: '47, 184, 135' },
+  { accent: '#7ee2bc', rgb: '126, 226, 188' },
 ];
 
 function VisualFrame({ label, stages, activeIndex, isInView, children }: { label: string; stages: string[]; activeIndex: number | null; isInView: boolean; children: ReactNode }) {

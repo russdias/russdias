@@ -52,7 +52,7 @@ export default function Header() {
         <div className="flex items-center gap-0.5">{headerItemData.map(item => {
           const target = item.link === '/open-source' ? 'open-source' : item.link.split('#')[1];
           return <HeaderItem key={item.title} {...item} active={activeSection === target}/>;
-        })}<Link href="mailto:russ.dias@icloud.com" className="ml-1 rounded-[10px] bg-[#ff7467] px-4 py-2.5 text-xs font-semibold text-[#250908] transition hover:bg-[#ffaaa2]">Let&apos;s talk</Link></div>
+        })}<Link href="mailto:russ.dias@icloud.com" className="ml-1 rounded-[10px] bg-[#37c38f] px-4 py-2.5 text-xs font-semibold text-[#06100c] transition hover:bg-[#a7f3d0]">Let&apos;s talk</Link></div>
       </nav>
     </header>
   );

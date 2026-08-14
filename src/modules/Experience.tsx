@@ -40,7 +40,7 @@ export default function Experience() {
           {roles.map(role => (
             <article key={role.company} className="grid gap-6 border-b border-white/[.08] py-9 last:border-0 md:grid-cols-[105px_235px_1fr] md:gap-8 md:py-11 lg:grid-cols-[110px_260px_1fr] lg:gap-10">
               <div>
-                <span className={`mono text-[9px] uppercase tracking-[.1em] ${role.current ? 'text-[#ff9187]' : 'text-[#655a5e]'}`}>{role.status}</span>
+                <span className={`mono text-[9px] uppercase tracking-[.1em] ${role.current ? 'text-[#65dda9]' : 'text-[#655a5e]'}`}>{role.status}</span>
               </div>
 
               <div>
