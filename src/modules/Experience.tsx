@@ -14,7 +14,7 @@ const roles = [
     company: 'Neon',
     role: 'Software Engineer · Growth & Console',
     status: 'Previously',
-    copy: 'Built customer-facing product and shared growth systems across the Console and platform, including lifecycle communication, access control, billing safeguards, partner integrations, and frontend foundations.',
+    copy: 'Built customer-facing experiences and shared growth systems across the Console and platform, including lifecycle communication, access control, billing safeguards, partner integrations, and frontend foundations.',
     areas: ['Lifecycle systems', 'React & TypeScript', 'Go & PostgreSQL'],
     note: 'Acquired by Databricks',
   },
@@ -34,7 +34,7 @@ export default function Experience() {
       <div><p className="section-label">Experience</p></div>
       <div>
         <h2 className="max-w-2xl text-[2.15rem] font-semibold leading-tight tracking-[-.04em] sm:text-5xl">Product engineering, end to end.</h2>
-        <p className="mt-4 max-w-2xl leading-7 text-[#9d9599]">Work spanning customer-facing growth, product infrastructure, and the systems that connect them.</p>
+        <p className="mt-4 max-w-2xl leading-7 text-[#9d9599]">I work across customer-facing growth, product infrastructure, and the systems that connect them—taking ideas from early framing through production operation.</p>
 
         <div className="mt-12 border-y border-white/[.1]">
           {roles.map(role => (

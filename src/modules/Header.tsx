@@ -44,15 +44,15 @@ export default function Header() {
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4">
-      <nav className="mx-auto flex h-14 w-full max-w-[1160px] items-center justify-between rounded-2xl border border-white/[.08] bg-[#151012]/85 px-2.5 text-white shadow-[0_14px_50px_rgba(0,0,0,.3)] backdrop-blur-2xl sm:px-3" aria-label="Main navigation">
+      <nav className="mx-auto flex h-14 w-full max-w-[1160px] items-center justify-between rounded-2xl border border-white/[.08] bg-[#151012]/90 px-2.5 text-white shadow-[0_14px_50px_rgba(0,0,0,.3)] ring-1 ring-black/10 backdrop-blur-2xl sm:px-3" aria-label="Main navigation">
         <Link href="/" className="flex items-center gap-3" aria-label="Russell Dias, home">
-          <span className="grid h-9 w-9 place-items-center rounded-[10px] bg-white text-[9px] font-bold text-[#0b0d11]">RD</span>
+          <span className="grid h-9 w-9 place-items-center rounded-[10px] bg-white text-[9px] font-bold text-[#0b0d11] shadow-[0_5px_18px_rgba(255,255,255,.08)]">RD</span>
           <span className="hidden text-sm font-semibold tracking-[-.02em] sm:block">Russell Dias</span>
         </Link>
         <div className="flex items-center gap-0.5">{headerItemData.map(item => {
           const target = item.link === '/open-source' ? 'open-source' : item.link.split('#')[1];
           return <HeaderItem key={item.title} {...item} active={activeSection === target}/>;
-        })}<Link href="mailto:russ.dias@icloud.com" className="ml-1 rounded-[10px] bg-[#37c38f] px-4 py-2.5 text-xs font-semibold text-[#06100c] transition hover:bg-[#a7f3d0]">Let&apos;s talk</Link></div>
+        })}<Link href="mailto:russ.dias@icloud.com" className="ml-1 rounded-[10px] bg-[#37c38f] px-3 py-2.5 text-xs font-semibold text-[#06100c] shadow-[0_8px_24px_rgba(55,195,143,.15)] transition hover:-translate-y-0.5 hover:bg-[#a7f3d0] sm:px-4">Contact</Link></div>
       </nav>
     </header>
   );

@@ -32,7 +32,7 @@ function VisualFrame({ label, stages, activeIndex, isInView, children }: { label
   };
 
   return (
-    <div className={`system-visual technical-grid flex h-full min-h-[420px] flex-col overflow-hidden bg-[#0d090a] ${isInView ? 'is-running' : ''}`} data-active={activeIndex ?? 'none'} onPointerMove={handlePointerMove} onPointerLeave={event => { event.currentTarget.style.setProperty('--visual-x', '0'); event.currentTarget.style.setProperty('--visual-y', '0'); }} aria-hidden="true">
+    <div className={`system-visual technical-grid flex h-full min-h-[350px] flex-col overflow-hidden bg-[#0d090a] sm:min-h-[420px] ${isInView ? 'is-running' : ''}`} data-active={activeIndex ?? 'none'} onPointerMove={handlePointerMove} onPointerLeave={event => { event.currentTarget.style.setProperty('--visual-x', '0'); event.currentTarget.style.setProperty('--visual-y', '0'); }} aria-hidden="true">
       <div className="flex h-12 shrink-0 items-center gap-2 border-b border-white/[.07] bg-[#110c0e]/90 px-4">
         <span className="h-1.5 w-1.5 rounded-full bg-[#4b5563]"/>
         <span className="h-1.5 w-1.5 rounded-full bg-[#4b5563]"/>
@@ -176,7 +176,7 @@ export default function WorkItem({ company, title, context, contribution, consid
   }, []);
 
   return (
-    <article ref={cardRef} style={style} className="system-card group overflow-hidden rounded-[1.25rem] border border-white/[.08] bg-[#130d0f] transition duration-500 hover:border-white/[.14] hover:shadow-[0_30px_90px_rgba(0,0,0,.35)]">
+    <article ref={cardRef} style={style} className="system-card group overflow-hidden rounded-[1.25rem] border border-white/[.08] bg-[#130d0f] shadow-[0_18px_55px_rgba(0,0,0,.16)] transition duration-500 hover:border-white/[.14] hover:shadow-[0_30px_90px_rgba(0,0,0,.35)]">
       <div className="flex items-center justify-between border-b border-white/[.07] px-6 py-4 sm:px-8">
         <span className="mono text-[9px] uppercase tracking-[.1em] text-[#667181]">Case study / {String(idx + 1).padStart(2, '0')}</span>
         <span className="inline-flex items-center gap-2 mono text-[9px] uppercase tracking-[.08em] text-[#929daa]">{company === 'Neon' ? <span className="grid h-6 w-6 place-items-center rounded-md border border-white/[.08] bg-white/[.04]"><Image src="/neon-mark.svg" alt="" width={13} height={13} className="h-[13px] w-[13px]"/></span> : <span className="h-1.5 w-1.5 rounded-full system-accent-bg shadow-[0_0_12px_var(--system-accent)]"/>}{company}</span>
@@ -194,7 +194,7 @@ export default function WorkItem({ company, title, context, contribution, consid
           </div>
           <div className="mt-7 flex flex-wrap gap-x-5 gap-y-2">{stack.map(item => <span key={item} className="mono text-[9px] text-[#667181]">{item}</span>)}</div>
         </div>
-        <div className="border-t border-white/[.07] lg:border-l lg:border-t-0"><Diagram type={diagram} activeIndex={activeIndex} isInView={isInView}/></div>
+        <div className="overflow-hidden border-t border-white/[.07] lg:border-l lg:border-t-0"><Diagram type={diagram} activeIndex={activeIndex} isInView={isInView}/></div>
       </div>
     </article>
   );

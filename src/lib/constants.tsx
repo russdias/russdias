@@ -21,7 +21,7 @@ export const openSourceWorkItemsData = [
     title: 'Beautiful Todos',
     linkTo: 'https://github.com/russelldias98/beautiful-todos',
     skills: ['React', 'NextJS', 'tRPC', 'NodeJS', 'TypeScript', 'PostgreSQL'],
-    description: 'A dead simple todo app that helps you get things done.',
+    description: 'A focused task manager designed to make capturing and completing everyday work feel effortless.',
   },
   {
     gradient: 'bg-gradient-to-b from-red-300 to-red-400',
@@ -30,7 +30,7 @@ export const openSourceWorkItemsData = [
     title: 'Binary Search in TypeScript',
     linkTo: 'https://github.com/russelldias98/binary-search-typescript',
     skills: ['TypeScript', 'JavaScript', 'Algorithm'],
-    description: 'Binary search implementation in TypeScript.',
+    description: 'A concise, typed implementation of binary search with an emphasis on clarity and fundamentals.',
   },
   {
     gradient: 'bg-gradient-to-b from-green-300 to-green-400',
@@ -40,7 +40,7 @@ export const openSourceWorkItemsData = [
     linkTo: 'https://github.com/russelldias98/array-chunk-typescript',
     skills: ['TypeScript', 'JavaScript', 'Algorithm'],
     description:
-      'A simple utility function to split an array into chunks of a specified size.',
+      'A small TypeScript utility for splitting arrays into predictable, fixed-size groups.',
   },
   {
     gradient: 'bg-gradient-to-b from-orange-300 to-orange-400',
@@ -55,10 +55,10 @@ export const openSourceWorkItemsData = [
       'MongoDB',
       'Redis',
       'Docker',
-      'Ngnix',
+      'Nginx',
     ],
     description:
-      'A simple user authentication system using GraphQL and Apollo.',
+      'A complete authentication reference using GraphQL, Apollo, Redis, and containerized services.',
   },
   {
     gradient: 'bg-gradient-to-b from-purple-300 to-purple-400',
@@ -68,7 +68,7 @@ export const openSourceWorkItemsData = [
     linkTo: 'https://github.com/russelldias98/fastboot-tool',
     skills: ['Linux', 'Shell', 'Bash', 'Android', 'Fastboot', 'ADB'],
     description:
-      'Fastboot Tool Helps Linux Users to quickly flash recovery.img or boot.img through Fastboot onto their device',
+      'A Linux command-line workflow for safely flashing recovery and boot images to Android devices with Fastboot.',
   },
   {
     gradient: 'bg-gradient-to-b from-blue-300 to-blue-400',
@@ -78,7 +78,7 @@ export const openSourceWorkItemsData = [
     linkTo: 'https://github.com/russelldias98/flash-my-zImage',
     skills: ['Linux', 'Shell', 'Bash', 'Android', 'Fastboot', 'ADB'],
     description:
-      'Flash My zImage helps users to easily make a flashable zip of their compiled zImage in 1 Script',
+      'A one-command utility for packaging a compiled Android kernel into a flashable ZIP.',
   },
   {
     gradient: 'bg-gradient-to-b from-slate-300 to-slate-400',
@@ -88,7 +88,7 @@ export const openSourceWorkItemsData = [
     linkTo: 'https://github.com/russelldias98/Kernel-Tool',
     skills: ['Linux', 'Shell', 'Bash', 'Android', 'Fastboot', 'ADB'],
     description:
-      'Kernel Tool helps users to unpack, pack, make a flashable zip for the kernel(boot.img)',
+      'A Linux toolkit for unpacking, repacking, and creating flashable Android kernel images.'
   },
 ];
 export const workItemsData = [

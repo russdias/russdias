@@ -36,7 +36,7 @@ const decisions = [
 
 export default function TechnicalCaseStudy() {
   return (
-    <article className="overflow-hidden rounded-[1.25rem] border border-white/[.1] bg-[#0f0a0c]" aria-labelledby="event-case-study-title">
+    <article className="overflow-hidden rounded-[1.25rem] border border-white/[.1] bg-[#0f0a0c] shadow-[0_18px_55px_rgba(0,0,0,.16)]" aria-labelledby="event-case-study-title">
       <header className="grid gap-7 border-b border-white/[.08] px-6 py-7 sm:px-9 lg:grid-cols-[1fr_auto] lg:items-end">
         <div>
           <div className="flex items-center gap-2.5"><Image src="/neon-mark.svg" alt="" width={15} height={15} className="h-[15px] w-[15px]"/><span className="mono text-[9px] uppercase tracking-[.12em] text-[#73808d]">Technical case study / 01</span></div>
@@ -76,7 +76,7 @@ export default function TechnicalCaseStudy() {
               <div className="space-y-3">
                 {boundaries.map((boundary, idx) => <div key={boundary.id} className="case-boundary relative grid grid-cols-[40px_1fr] gap-3" style={{ animationDelay: `${idx * .15}s` }}>
                   <span className="relative z-10 grid h-10 w-10 place-items-center rounded-full border border-white/[.1] bg-[#171012] mono text-[8px] text-[#65dda9]">{boundary.id}</span>
-                  <div className="rounded-xl border border-white/[.07] bg-white/[.025] px-4 py-3.5">
+                  <div className="rounded-xl border border-white/[.07] bg-white/[.025] px-4 py-3.5 transition hover:border-white/[.12] hover:bg-white/[.04]">
                     <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between"><p className="text-[13px] font-semibold text-[#e3dcdf]">{boundary.title}</p><span className="mono text-[7px] uppercase tracking-[.08em] text-[#74696d]">{boundary.property}</span></div>
                     <p className="mt-1.5 text-[12px] leading-5 text-[#8f8589]">{boundary.copy}</p>
                   </div>

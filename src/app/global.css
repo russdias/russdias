@@ -30,10 +30,12 @@
   html { scroll-behavior: smooth; background: var(--page); }
   body {
     min-height: 100vh;
+    overflow-x: hidden;
     color: var(--ink);
     background:
-      radial-gradient(circle at 80% 0%, rgba(185, 54, 45, .15), transparent 30rem),
-      radial-gradient(circle at 5% 35%, rgba(116, 34, 42, .09), transparent 26rem),
+      radial-gradient(circle at 78% -5%, rgba(185, 54, 45, .13), transparent 32rem),
+      radial-gradient(circle at 8% 34%, rgba(55, 195, 143, .055), transparent 28rem),
+      linear-gradient(180deg, rgba(255,255,255,.012), transparent 34rem),
       var(--page);
     color-scheme: dark;
     font-family: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
@@ -46,7 +48,8 @@
     font-feature-settings: "ss01" 1, "ss02" 1, "kern" 1;
     text-wrap: balance;
   }
-  ::selection { color: white; background: var(--accent); }
+  p { text-wrap: pretty; }
+  ::selection { color: #06100c; background: var(--signal); }
   a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 }
 
@@ -55,11 +58,14 @@
   .mono { font-family: var(--font-plex-mono), "SFMono-Regular", Consolas, monospace; letter-spacing: 0; }
   .hairline { border-color: var(--line); }
   .text-balance { text-wrap: balance; }
-  .section-grid { @apply grid gap-10 border-t hairline py-24 md:grid-cols-[160px_1fr] md:gap-16 lg:py-32; }
+  .section-grid { @apply grid gap-8 border-t hairline py-20 md:grid-cols-[160px_1fr] md:gap-16 sm:py-24 lg:py-32; }
   .section-label { @apply mono text-[10px] font-medium uppercase tracking-[.12em] text-[#65dda9]; }
+  .section-label::before { content: ''; display: inline-block; width: 1.25rem; height: 1px; margin-right: .65rem; vertical-align: middle; background: rgba(101, 221, 169, .48); }
+  .interactive-lift { transition: transform .3s cubic-bezier(.22,1,.36,1), border-color .3s ease, background-color .3s ease, box-shadow .3s ease; }
+  .interactive-lift:hover { transform: translateY(-3px); }
   .soft-shadow { box-shadow: 0 24px 80px rgba(17, 18, 20, .1); }
   .hero-grid {
-    background-image: linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
+    background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
     background-size: 64px 64px;
     animation: grid-drift 18s linear infinite;
   }
@@ -295,6 +301,11 @@
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+
+@media (max-width: 639px) {
+  .system-visual { min-height: 350px; }
+  .system-visual .visual-depth { transform: none; }
 }
 
 @media (pointer: coarse), (prefers-reduced-motion: reduce) {

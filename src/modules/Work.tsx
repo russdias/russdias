@@ -46,8 +46,8 @@ export default function Work() {
     <section className="site-width section-grid" id="systems">
       <div><p className="section-label">Selected systems</p></div>
       <div>
-        <h2 className="max-w-3xl text-[2.15rem] font-semibold leading-tight tracking-[-.04em] sm:text-5xl">Growth systems and product infrastructure</h2>
-        <div className="mt-5 flex max-w-3xl flex-col gap-5 sm:flex-row sm:items-end sm:justify-between"><p className="max-w-2xl leading-7 text-[#9aa3af]">Representative work at the intersection of lifecycle growth, monetization, product experience, and platform engineering. Details are intentionally summarized to respect confidentiality.</p><span className="inline-flex shrink-0 items-center gap-2 rounded-full border border-white/[.08] bg-white/[.025] px-3 py-1.5 mono text-[8px] uppercase tracking-[.1em] text-[#74808e]"><Image src="/neon-mark.svg" alt="" width={12} height={12} className="h-3 w-3"/>Neon · 04 systems</span></div>
+        <h2 className="max-w-3xl text-[2.15rem] font-semibold leading-tight tracking-[-.04em] sm:text-5xl">Systems designed for real product constraints.</h2>
+        <div className="mt-5 flex max-w-3xl flex-col gap-5 sm:flex-row sm:items-end sm:justify-between"><p className="max-w-2xl leading-7 text-[#9aa3af]">Selected work across lifecycle growth, monetization, product experience, and platform engineering. Each case study focuses on the problem, my contribution, and the tradeoffs that shaped the system.</p><span className="inline-flex shrink-0 items-center gap-2 rounded-full border border-white/[.08] bg-white/[.025] px-3 py-1.5 mono text-[8px] uppercase tracking-[.1em] text-[#74808e]"><Image src="/neon-mark.svg" alt="" width={12} height={12} className="h-3 w-3"/>Neon · 04 systems</span></div>
         <div className="mt-12 space-y-8">
           <WorkItem {...systems[0]} idx={0}/>
           <TechnicalCaseStudy />
