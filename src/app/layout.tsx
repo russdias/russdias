@@ -1,57 +1,57 @@
 import GoogleAnalytics from '@/components/GoogleAnalytics';
-import CursorPattern from '@/components/CursorPattern';
 import Header from '@/modules/Header';
-import clsx from 'clsx';
+import { GeistMono } from 'geist/font/mono';
+import { GeistSans } from 'geist/font/sans';
 import type { Metadata } from 'next';
-import { IBM_Plex_Mono, Manrope } from 'next/font/google';
 import { ReactNode } from 'react';
 import './global.css';
-
-const manrope = Manrope({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  display: 'swap',
-  variable: '--font-manrope',
-});
-
-const plexMono = IBM_Plex_Mono({
-  subsets: ['latin'],
-  weight: ['400', '500', '600'],
-  display: 'swap',
-  variable: '--font-plex-mono',
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL(
     process.env.NEXT_PUBLIC_SITE_URL ||
-      (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : 'http://localhost:3000'),
+      (process.env.VERCEL_URL
+        ? `https://${process.env.VERCEL_URL}`
+        : 'http://localhost:3000'),
   ),
   title: 'Russell Dias — Software Engineer',
   description:
-    'Growth-focused software engineer working across product, platform systems, database infrastructure, and developer experience.',
+    'Software engineer in Amsterdam building the systems behind product growth, from data model to interface. Working on Neon and Lakebase at Databricks.',
   openGraph: {
     title: 'Russell Dias — Software Engineer',
-    description: 'Growth-focused software engineer working across product and infrastructure.',
+    description:
+      'I build the systems behind product growth. Working on Neon and Lakebase at Databricks.',
     type: 'website',
-    images: [{ url: '/og.png', width: 1200, height: 630, alt: 'Russell Dias, Product Engineer' }],
+    images: [
+      {
+        url: '/og.png',
+        width: 1200,
+        height: 630,
+        alt: 'Russell Dias, Software Engineer',
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Russell Dias — Software Engineer',
-    description: 'Growth-focused software engineer working across product and infrastructure.',
+    description:
+      'I build the systems behind product growth. Working on Neon and Lakebase at Databricks.',
     images: ['/og.png'],
   },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
-      <body className={clsx(manrope.variable, plexMono.variable, 'relative isolate min-h-screen')}>
-        <a href="#main-content" className="skip-link">Skip to content</a>
-        <CursorPattern />
+    <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable}`}>
+      <body>
+        <a
+          href="#main-content"
+          className="fixed left-4 top-4 z-[100] -translate-y-24 bg-ink px-4 py-2 font-medium text-black focus:translate-y-0"
+        >
+          Skip to content
+        </a>
         <Header />
         <GoogleAnalytics />
-        <div className="relative z-10">{children}</div>
+        {children}
       </body>
     </html>
   );
