@@ -28,6 +28,7 @@
 @layer base {
   * { @apply border-border; }
   html { scroll-behavior: smooth; background: var(--page); }
+  [id] { scroll-margin-top: 6rem; }
   body {
     min-height: 100vh;
     overflow-x: hidden;
@@ -59,10 +60,13 @@
   .hairline { border-color: var(--line); }
   .text-balance { text-wrap: balance; }
   .section-grid { @apply grid gap-8 border-t hairline py-20 md:grid-cols-[160px_1fr] md:gap-16 sm:py-24 lg:py-32; }
+  .section-grid > :first-child { @apply self-start md:sticky md:top-28; }
   .section-label { @apply mono text-[10px] font-medium uppercase tracking-[.12em] text-[#65dda9]; }
   .section-label::before { content: ''; display: inline-block; width: 1.25rem; height: 1px; margin-right: .65rem; vertical-align: middle; background: rgba(101, 221, 169, .48); }
   .interactive-lift { transition: transform .3s cubic-bezier(.22,1,.36,1), border-color .3s ease, background-color .3s ease, box-shadow .3s ease; }
   .interactive-lift:hover { transform: translateY(-3px); }
+  .skip-link { @apply fixed left-4 top-4 z-[100] -translate-y-20 rounded-lg bg-white px-4 py-2 text-sm font-semibold text-[#111214] shadow-xl transition-transform; }
+  .skip-link:focus { transform: translateY(0); }
   .soft-shadow { box-shadow: 0 24px 80px rgba(17, 18, 20, .1); }
   .hero-grid {
     background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);

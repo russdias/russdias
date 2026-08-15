@@ -11,7 +11,7 @@ interface Props {}
 
 const Home: React.FC<Props> = () => {
   return (
-    <main className="w-full">
+    <main id="main-content" className="w-full">
       <Intro />
       <RevealSection><Experience /></RevealSection>
       <RevealSection><Expertise /></RevealSection>

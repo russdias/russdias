@@ -38,16 +38,17 @@ export default function Experience() {
 
         <div className="mt-12 border-y border-white/[.1]">
           {roles.map(role => (
-            <article key={role.company} className="grid gap-6 border-b border-white/[.08] py-9 last:border-0 md:grid-cols-[105px_235px_1fr] md:gap-8 md:py-11 lg:grid-cols-[110px_260px_1fr] lg:gap-10">
+            <article key={role.company} className="group relative grid gap-6 border-b border-white/[.08] py-9 transition-colors last:border-0 md:grid-cols-[105px_235px_1fr] md:gap-8 md:py-11 lg:grid-cols-[110px_260px_1fr] lg:gap-10">
+              <span className={`absolute inset-y-7 -left-4 w-px origin-center scale-y-0 transition-transform duration-300 group-hover:scale-y-100 md:-left-6 ${role.current ? 'bg-[#65dda9]' : 'bg-white/20'}`} aria-hidden="true"/>
               <div>
-                <span className={`mono text-[9px] uppercase tracking-[.1em] ${role.current ? 'text-[#65dda9]' : 'text-[#655a5e]'}`}>{role.status}</span>
+                <span className={`inline-flex rounded-full border px-2.5 py-1 mono text-[8px] uppercase tracking-[.1em] ${role.current ? 'border-[#65dda9]/20 bg-[#65dda9]/[.06] text-[#65dda9]' : 'border-white/[.06] bg-white/[.02] text-[#70656a]'}`}>{role.status}</span>
               </div>
 
               <div>
                 <div className="flex items-center gap-2.5">
                   {role.current && <span className="flex shrink-0 items-center gap-1.5"><Image src="/databricks-mark.png" alt="" width={22} height={22} className="h-[22px] w-[22px]"/><Image src="/neon-mark.svg" alt="" width={19} height={19} className="h-[19px] w-[19px]"/></span>}
                   {role.company === 'Neon' && <Image src="/neon-mark.svg" alt="" width={20} height={20} className="h-5 w-5 shrink-0"/>}
-                  <h3 className="text-xl font-semibold tracking-[-.025em] text-white">{role.company}</h3>
+                  <h3 className="text-xl font-semibold tracking-[-.025em] text-white transition-colors group-hover:text-[#a7f3d0]">{role.company}</h3>
                 </div>
                 <p className="mt-2 text-[13px] leading-5 text-[#8f8589]">{role.role}</p>
                 <p className="mt-5 max-w-[220px] text-[11px] leading-5 text-[#675c60]">{role.note}</p>
@@ -56,7 +57,7 @@ export default function Experience() {
               <div>
                 <p className="max-w-2xl text-[15px] leading-7 text-[#b1a9ad]">{role.copy}</p>
                 <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2" aria-label="Areas of work">
-                  {role.areas.map(area => <li key={area} className="mono text-[9px] text-[#74696d]">{area}</li>)}
+                  {role.areas.map(area => <li key={area} className="mono text-[9px] text-[#74696d] transition-colors group-hover:text-[#8f9aa8]">{area}</li>)}
                 </ul>
               </div>
             </article>

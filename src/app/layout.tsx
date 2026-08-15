@@ -47,6 +47,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
       <body className={clsx(manrope.variable, plexMono.variable, 'relative isolate min-h-screen')}>
+        <a href="#main-content" className="skip-link">Skip to content</a>
         <CursorPattern />
         <Header />
         <GoogleAnalytics />
