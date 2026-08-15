@@ -1,4 +1,3 @@
-import { Briefcase, Code, FolderKanban, User } from 'lucide-react';
 import {
   TbBrandAws,
   TbBrandDocker,
@@ -202,29 +201,6 @@ export const workItemsData = [
     description:
       'Built a municipal waste app for Puerto Rico with collection schedules, disposal guidance, and issue reporting in one accessible mobile experience.',
     image: '/mockups/conwaste.png',
-  },
-];
-
-export const headerItemData = [
-  {
-    title: 'About',
-    link: '/#about',
-    icon: <User className="w-4 h-4" />,
-  },
-  {
-    title: 'Experience',
-    link: '/#experience',
-    icon: <Briefcase className="w-4 h-4" />,
-  },
-  {
-    title: 'Systems',
-    link: '/#systems',
-    icon: <FolderKanban className="w-4 h-4" />,
-  },
-  {
-    title: 'Open Source',
-    link: '/open-source',
-    icon: <Code className="w-4 h-4" />,
   },
 ];
 

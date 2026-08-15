@@ -4,6 +4,7 @@ import Script from 'next/script';
 import * as gtag from '../lib/gtag';
 
 const GoogleAnalytics = () => {
+  if (!gtag.GA_TRACKING_ID) return null;
   return (
     <>
       <Script
